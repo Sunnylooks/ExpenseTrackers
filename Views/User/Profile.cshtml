@@ -1,0 +1,29 @@
+@model ExpenseTrackers.Models.Users
+
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="container mt-4">
+    <h2>My Profile</h2>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label"><strong>Full Name:</strong></label>
+                <p class="form-control-plaintext">@Model.FullName</p>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label"><strong>Email:</strong></label>
+                <p class="form-control-plaintext">@Model.Email</p>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <a asp-action="EditProfile" class="btn btn-primary">Edit Profile</a>
+                <a asp-action="ChangePassword" class="btn btn-warning">Change Password</a>
+                <a asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
